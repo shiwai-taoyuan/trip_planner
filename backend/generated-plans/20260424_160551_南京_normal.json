@@ -1,0 +1,195 @@
+{
+  "city": "南京",
+  "start_date": "2026-04-25",
+  "end_date": "2026-04-26",
+  "days": [
+    {
+      "date": "2026-04-25",
+      "day_index": 0,
+      "description": "第1天核心参观南京博物院，随后逛明故宫遗址，晚上到老门东品尝南京特色美食，感受南京历史文化与烟火气",
+      "transportation": "公共交通（地铁+步行）",
+      "accommodation": "经济型酒店",
+      "hotel": {
+        "name": "如家酒店（南京新街口地铁站店）",
+        "address": "南京市秦淮区中山东路18号",
+        "location": {
+          "longitude": 118.7892,
+          "latitude": 32.0413
+        },
+        "price_range": "200-300元",
+        "rating": "4.6",
+        "distance": "距离新街口地铁站300米",
+        "type": "经济型酒店",
+        "estimated_cost": 260
+      },
+      "attractions": [
+        {
+          "name": "南京博物院",
+          "address": "南京市玄武区中山东路321号",
+          "location": {
+            "longitude": 118.8231,
+            "latitude": 32.0456
+          },
+          "visit_duration": 240,
+          "description": "中国三大博物馆之一，馆藏超百万件文物，涵盖史前文明到近现代历史，设有民国馆、特展馆等多个主题展区，是了解南京历史文化的必去景点",
+          "category": "博物馆",
+          "rating": null,
+          "photos": [],
+          "poi_id": "",
+          "image_url": null,
+          "ticket_price": 0
+        },
+        {
+          "name": "明故宫遗址公园",
+          "address": "南京市玄武区中山东路311号",
+          "location": {
+            "longitude": 118.8184,
+            "latitude": 32.0421
+          },
+          "visit_duration": 90,
+          "description": "明朝初期皇家宫殿遗址，保留了原有宫殿的格局与石刻遗存，能感受六百多年前皇家建筑的恢弘气势",
+          "category": "历史古迹",
+          "rating": null,
+          "photos": [],
+          "poi_id": "",
+          "image_url": null,
+          "ticket_price": 30
+        }
+      ],
+      "meals": [
+        {
+          "type": "breakfast",
+          "name": "本地早餐摊",
+          "address": null,
+          "location": null,
+          "description": "鸭血粉丝汤配生煎包，南京经典早餐组合，口味鲜爽",
+          "estimated_cost": 20
+        },
+        {
+          "type": "lunch",
+          "name": "南京博物院民国馆餐厅",
+          "address": null,
+          "location": null,
+          "description": "民国风格街区内的特色餐厅，可品尝金陵汤包、美龄粥等本地小吃",
+          "estimated_cost": 60
+        },
+        {
+          "type": "dinner",
+          "name": "老门东美食街",
+          "address": null,
+          "location": null,
+          "description": "蓝老大糖粥藕、蒋有记锅贴，汇集南京各类特色小吃，体验本地烟火气",
+          "estimated_cost": 80
+        }
+      ]
+    },
+    {
+      "date": "2026-04-26",
+      "day_index": 1,
+      "description": "第2天参观中山陵，随后游览夫子庙秦淮河风光带，感受金陵山水与秦淮文化",
+      "transportation": "公共交通（地铁+步行）",
+      "accommodation": "经济型酒店",
+      "hotel": {
+        "name": "如家酒店（南京新街口地铁站店）",
+        "address": "南京市秦淮区中山东路18号",
+        "location": {
+          "longitude": 118.7892,
+          "latitude": 32.0413
+        },
+        "price_range": "200-300元",
+        "rating": "4.6",
+        "distance": "距离新街口地铁站300米",
+        "type": "经济型酒店",
+        "estimated_cost": 260
+      },
+      "attractions": [
+        {
+          "name": "中山陵",
+          "address": "南京市玄武区石象路7号",
+          "location": {
+            "longitude": 118.8546,
+            "latitude": 32.0632
+          },
+          "visit_duration": 120,
+          "description": "孙中山先生的陵寝，依山而建，气势恢宏，从博爱坊到祭堂共392级台阶，登顶可俯瞰南京城景",
+          "category": "历史纪念景点",
+          "rating": null,
+          "photos": [],
+          "poi_id": "",
+          "image_url": null,
+          "ticket_price": 0
+        },
+        {
+          "name": "夫子庙秦淮风光带",
+          "address": "南京市秦淮区贡院街152号",
+          "location": {
+            "longitude": 118.7923,
+            "latitude": 32.0251
+          },
+          "visit_duration": 150,
+          "description": "秦淮河畔的经典文化景区，历史上是江南文化中心，可逛夫子庙、游秦淮河，感受六朝金粉的秦淮文化",
+          "category": "人文风光",
+          "rating": null,
+          "photos": [],
+          "poi_id": "",
+          "image_url": null,
+          "ticket_price": 30
+        }
+      ],
+      "meals": [
+        {
+          "type": "breakfast",
+          "name": "鸡鸣汤包店",
+          "address": null,
+          "location": null,
+          "description": "蟹黄汤包配小米粥，皮薄馅足，汤汁浓郁，南京经典早餐",
+          "estimated_cost": 25
+        },
+        {
+          "type": "lunch",
+          "name": "中山陵附近金陵菜馆",
+          "address": null,
+          "location": null,
+          "description": "品尝南京招牌菜金陵盐水鸭，搭配时蔬，口味清淡鲜香",
+          "estimated_cost": 70
+        },
+        {
+          "type": "dinner",
+          "name": "夫子庙小吃街",
+          "address": null,
+          "location": null,
+          "description": "鸭血粉丝汤配梅花糕，逛吃秦淮风光带时品尝特色小吃",
+          "estimated_cost": 60
+        }
+      ]
+    }
+  ],
+  "weather_info": [
+    {
+      "date": "2026-04-25",
+      "day_weather": "晴",
+      "night_weather": "晴",
+      "day_temp": 22,
+      "night_temp": 14,
+      "wind_direction": "南风",
+      "wind_power": "1-3级"
+    },
+    {
+      "date": "2026-04-26",
+      "day_weather": "多云",
+      "night_weather": "多云",
+      "day_temp": 23,
+      "night_temp": 15,
+      "wind_direction": "东风",
+      "wind_power": "2-3级"
+    }
+  ],
+  "overall_suggestions": "南京博物院需要提前在官方公众号预约门票，建议提前一周预约；四月南京气温舒适，早晚偏凉，建议带一件薄外套；公共出行可下载南京地铁APP，乘车更方便；景点多为步行区域，建议穿舒适的运动鞋出行",
+  "budget": {
+    "total_attractions": 60,
+    "total_hotels": 520,
+    "total_meals": 315,
+    "total_transportation": 60,
+    "total": 955
+  }
+}
