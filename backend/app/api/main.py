@@ -1,12 +1,19 @@
 """FastAPI主应用"""
 
+import logging
+
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 from ..config import get_settings, validate_config, print_config
-from .routes import trip, poi, map as map_routes
+from ..services.knowledge_base_service import get_knowledge_base_service
+from .routes import kb, trip, poi, map as map_routes
 
 # 获取配置
 settings = get_settings()
+logging.basicConfig(
+    level=getattr(logging, settings.log_level.upper(), logging.INFO),
+    format="%(asctime)s %(levelname)s [%(name)s] %(message)s",
+)
 
 # 创建FastAPI应用
 app = FastAPI(
@@ -30,6 +37,7 @@ app.add_middleware(
 app.include_router(trip.router, prefix="/api")
 app.include_router(poi.router, prefix="/api")
 app.include_router(map_routes.router, prefix="/api")
+app.include_router(kb.router, prefix="/api")
 
 
 @app.on_event("startup")
@@ -50,6 +58,24 @@ async def startup_event():
         print(f"\n❌ 配置验证失败:\n{e}")
         print("\n请检查.env文件并确保所有必要的配置项都已设置")
         raise
+
+    if settings.kb_enabled and settings.kb_reindex_on_startup:
+        print("\n📚 启动阶段: 开始构建本地知识库索引...")
+        try:
+            kb_service = get_knowledge_base_service()
+            reindex_result = kb_service.reindex()
+            print(
+                "✅ 本地知识库索引构建完成: "
+                f"chunk_count={reindex_result.get('chunk_count', 0)}, "
+                f"vector_enabled={reindex_result.get('vector_enabled', False)}"
+            )
+        except Exception as e:
+            print(f"❌ 本地知识库索引构建失败: {e}")
+            raise
+    elif settings.kb_enabled:
+        print("\nℹ️  本地知识库已启用,但已关闭启动时自动重建(kb_reindex_on_startup=false)")
+    else:
+        print("\nℹ️  本地知识库已禁用(kb_enabled=false)")
     
     print("\n" + "="*60)
     print("📚 API文档: http://localhost:8000/docs")

@@ -1,0 +1,284 @@
+{
+  "city": "北京",
+  "start_date": "2026-05-01",
+  "end_date": "2026-05-03",
+  "days": [
+    {
+      "date": "2026-05-01",
+      "day_index": 0,
+      "description": "第1天：抵达北京，参观国家级自然博物馆，游览天坛公园感受古都祭天文化，晚间品尝崇文门京味美食",
+      "transportation": "公共交通",
+      "accommodation": "经济型亲子酒店",
+      "hotel": {
+        "name": "北京中关村雅致酒店",
+        "address": "北京市海淀区中关村大街",
+        "location": {
+          "longitude": 116.3145,
+          "latitude": 39.9842
+        },
+        "price_range": "560-720元",
+        "rating": "4.6",
+        "distance": "距离中国科技馆3公里",
+        "type": "经济型酒店",
+        "estimated_cost": 600
+      },
+      "attractions": [
+        {
+          "name": "国家自然博物馆",
+          "address": "北京市东城区天桥南大街126号",
+          "location": {
+            "longitude": 116.4021,
+            "latitude": 39.8815
+          },
+          "visit_duration": 120,
+          "description": "中国顶级自然科学博物馆，馆藏大量古生物化石与动植物标本，适合历史文化科普学习",
+          "category": "历史文化场馆",
+          "rating": null,
+          "photos": [],
+          "poi_id": "",
+          "image_url": null,
+          "ticket_price": 0
+        },
+        {
+          "name": "天坛公园",
+          "address": "北京市东城区天坛东路甲1号",
+          "location": {
+            "longitude": 116.4132,
+            "latitude": 39.8806
+          },
+          "visit_duration": 90,
+          "description": "明清两代帝王祭天祈谷的皇家场所，世界文化遗产，祈年殿、圜丘等建筑极具历史价值",
+          "category": "历史文化景点",
+          "rating": null,
+          "photos": [],
+          "poi_id": "",
+          "image_url": null,
+          "ticket_price": 34
+        }
+      ],
+      "meals": [
+        {
+          "type": "breakfast",
+          "name": "酒店自助早餐",
+          "address": null,
+          "location": null,
+          "description": "包含中西式餐点，品类丰富，满足不同口味需求",
+          "estimated_cost": 35
+        },
+        {
+          "type": "lunch",
+          "name": "天桥老北京炸酱面",
+          "address": null,
+          "location": null,
+          "description": "地道老北京特色面食，酱香浓郁，搭配爽口小菜",
+          "estimated_cost": 60
+        },
+        {
+          "type": "dinner",
+          "name": "四季民福烤鸭店（崇文门店）",
+          "address": null,
+          "location": null,
+          "description": "北京连锁知名京菜馆，烤鸭皮脆肉嫩，地道京味美食",
+          "estimated_cost": 100
+        }
+      ]
+    },
+    {
+      "date": "2026-05-02",
+      "day_index": 1,
+      "description": "第2天：参观中国科技馆体验科技文化，下午奥林匹克森林公园轻徒步，晚间品尝老北京火锅",
+      "transportation": "公共交通",
+      "accommodation": "经济型亲子酒店",
+      "hotel": {
+        "name": "北京中关村雅致酒店",
+        "address": "北京市海淀区中关村大街",
+        "location": {
+          "longitude": 116.3145,
+          "latitude": 39.9842
+        },
+        "price_range": "560-720元",
+        "rating": "4.6",
+        "distance": "距离中国科技馆3公里",
+        "type": "经济型酒店",
+        "estimated_cost": 600
+      },
+      "attractions": [
+        {
+          "name": "中国科学技术馆",
+          "address": "北京市朝阳区北辰东路5号",
+          "location": {
+            "longitude": 116.4012,
+            "latitude": 40.0023
+          },
+          "visit_duration": 180,
+          "description": "中国规模最大的综合性科技馆，互动展项丰富，适合科技文化学习与亲子体验",
+          "category": "科技文化场馆",
+          "rating": null,
+          "photos": [],
+          "poi_id": "",
+          "image_url": null,
+          "ticket_price": 30
+        },
+        {
+          "name": "奥林匹克森林公园",
+          "address": "北京市朝阳区科荟路33号",
+          "location": {
+            "longitude": 116.3958,
+            "latitude": 40.0214
+          },
+          "visit_duration": 90,
+          "description": "北京城市核心大型生态公园，环境优美，适合休闲徒步放松",
+          "category": "自然公园",
+          "rating": null,
+          "photos": [],
+          "poi_id": "",
+          "image_url": null,
+          "ticket_price": 0
+        }
+      ],
+      "meals": [
+        {
+          "type": "breakfast",
+          "name": "酒店自助早餐",
+          "address": null,
+          "location": null,
+          "description": "包含中西式餐点，品类丰富，满足不同口味需求",
+          "estimated_cost": 35
+        },
+        {
+          "type": "lunch",
+          "name": "吉野家（北辰东路店）",
+          "address": null,
+          "location": null,
+          "description": "便捷连锁快餐，干净卫生，口味多样适合出行就餐",
+          "estimated_cost": 50
+        },
+        {
+          "type": "dinner",
+          "name": "南门涮肉（奥森店）",
+          "address": null,
+          "location": null,
+          "description": "老北京传统铜锅涮肉，肉质新鲜，风味地道",
+          "estimated_cost": 110
+        }
+      ]
+    },
+    {
+      "date": "2026-05-03",
+      "day_index": 2,
+      "description": "第3天：游览故宫博物院感受皇家历史文化，登景山公园俯瞰故宫全景，结束行程",
+      "transportation": "公共交通",
+      "accommodation": "经济型亲子酒店",
+      "hotel": {
+        "name": "北京中关村雅致酒店",
+        "address": "北京市海淀区中关村大街",
+        "location": {
+          "longitude": 116.3145,
+          "latitude": 39.9842
+        },
+        "price_range": "560-720元",
+        "rating": "4.6",
+        "distance": "距离中国科技馆3公里",
+        "type": "经济型酒店",
+        "estimated_cost": 600
+      },
+      "attractions": [
+        {
+          "name": "故宫博物院",
+          "address": "北京市东城区景山前街4号",
+          "location": {
+            "longitude": 116.397,
+            "latitude": 39.9166
+          },
+          "visit_duration": 240,
+          "description": "明清两代皇家宫殿，世界文化遗产，藏有百万件珍贵文物，是中国历史文化的核心载体",
+          "category": "历史文化古迹",
+          "rating": null,
+          "photos": [],
+          "poi_id": "",
+          "image_url": null,
+          "ticket_price": 60
+        },
+        {
+          "name": "景山公园",
+          "address": "北京市西城区景山西街44号",
+          "location": {
+            "longitude": 116.3968,
+            "latitude": 39.9312
+          },
+          "visit_duration": 60,
+          "description": "北京城中轴线最高点，万春亭可俯瞰故宫全景与北京城区，是拍摄故宫的最佳点位",
+          "category": "城市公园",
+          "rating": null,
+          "photos": [],
+          "poi_id": "",
+          "image_url": null,
+          "ticket_price": 2
+        }
+      ],
+      "meals": [
+        {
+          "type": "breakfast",
+          "name": "酒店自助早餐",
+          "address": null,
+          "location": null,
+          "description": "包含中西式餐点，品类丰富，满足不同口味需求",
+          "estimated_cost": 35
+        },
+        {
+          "type": "lunch",
+          "name": "四季民福烤鸭店（景山东门店）",
+          "address": null,
+          "location": null,
+          "description": "紧邻故宫，可观赏角楼风景，品尝地道京菜烤鸭",
+          "estimated_cost": 75
+        },
+        {
+          "type": "dinner",
+          "name": "全聚德（前门店）",
+          "address": null,
+          "location": null,
+          "description": "北京百年老字号烤鸭店，临走前品尝正宗京味，适合伴手礼采购",
+          "estimated_cost": 100
+        }
+      ]
+    }
+  ],
+  "weather_info": [
+    {
+      "date": "2026-05-01",
+      "day_weather": "晴",
+      "night_weather": "晴",
+      "day_temp": 25,
+      "night_temp": 14,
+      "wind_direction": "南风",
+      "wind_power": "1-3级"
+    },
+    {
+      "date": "2026-05-02",
+      "day_weather": "多云",
+      "night_weather": "晴",
+      "day_temp": 26,
+      "night_temp": 16,
+      "wind_direction": "东风",
+      "wind_power": "2-3级"
+    },
+    {
+      "date": "2026-05-03",
+      "day_weather": "晴",
+      "night_weather": "多云",
+      "day_temp": 24,
+      "night_temp": 15,
+      "wind_direction": "北风",
+      "wind_power": "2-4级"
+    }
+  ],
+  "overall_suggestions": "1. 所有博物馆类景点需提前48小时预约，高峰时段建议提前30分钟到达安检；2. 行程遵循劳逸结合原则，每天预留充足休息时间，适合亲子出行；3. 本次入住酒店为公司签约供应商，价格符合2026版差旅标准，未超标；4. 5月北京昼夜温差较大，建议携带薄外套，出行穿舒适运动鞋；5. 若遇空气质量AQI大于150，可调整户外行程为室内备选场馆。",
+  "budget": {
+    "total_attractions": 378,
+    "total_hotels": 1800,
+    "total_meals": 1710,
+    "total_transportation": 120,
+    "total": 4008
+  }
+}

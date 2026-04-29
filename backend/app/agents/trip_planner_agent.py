@@ -18,6 +18,7 @@ from ..models.schemas import (
     TripRequest,
 )
 from ..services.amap_service import get_amap_service
+from ..services.knowledge_base_service import get_knowledge_base_service
 from ..services.llm_service import get_llm
 
 
@@ -36,6 +37,7 @@ class TripPlannerState(TypedDict, total=False):
     attraction_data: List[Dict[str, Any]]
     weather_data: List[Dict[str, Any]]
     hotel_data: List[Dict[str, Any]]
+    rag_context: List[Dict[str, Any]]
     planner_query: str
     planner_response: str
 
@@ -135,15 +137,17 @@ class MultiAgentTripPlanner:
         self.settings = settings
         self.llm = get_llm()
         self.amap_service = get_amap_service()
+        self.kb_service = get_knowledge_base_service()
 
         self.agent = AgentMetadata(
             name="langgraph-trip-planner",
-            tools=["amap-mcp-server", "openai-compatible-llm"],
+            tools=["amap-mcp-server", "openai-compatible-llm", "local-knowledge-base"],
         )
         self.graph_nodes = [
             "search_attractions",
             "query_weather",
             "search_hotels",
+            "retrieve_private_knowledge",
             "generate_plan",
         ]
         self.graph = self._build_graph()
@@ -154,43 +158,59 @@ class MultiAgentTripPlanner:
         workflow.add_node("search_attractions", self._search_attractions_node)
         workflow.add_node("query_weather", self._query_weather_node)
         workflow.add_node("search_hotels", self._search_hotels_node)
+        workflow.add_node("retrieve_private_knowledge", self._retrieve_private_knowledge_node)
         workflow.add_node("generate_plan", self._generate_plan_node)
 
         workflow.set_entry_point("search_attractions")
         workflow.add_edge("search_attractions", "query_weather")
         workflow.add_edge("query_weather", "search_hotels")
-        workflow.add_edge("search_hotels", "generate_plan")
+        workflow.add_edge("search_hotels", "retrieve_private_knowledge")
+        workflow.add_edge("retrieve_private_knowledge", "generate_plan")
         workflow.add_edge("generate_plan", END)
         return workflow.compile()
 
     def _search_attractions_node(self, state: TripPlannerState) -> TripPlannerState:
         request = state["request"]
         keywords = request.preferences[0] if request.preferences else "热门景点"
-        print("📍 节点1/4: 搜索景点...")
+        print("📍 节点1/5: 搜索景点...")
         pois = self.amap_service.search_poi(keywords=keywords, city=request.city, citylimit=True)
         return {"attraction_data": [poi.model_dump() for poi in pois]}
 
     def _query_weather_node(self, state: TripPlannerState) -> TripPlannerState:
         request = state["request"]
-        print("🌤️  节点2/4: 查询天气...")
+        print("🌤️  节点2/5: 查询天气...")
         weather = self.amap_service.get_weather(city=request.city)
         return {"weather_data": [item.model_dump() for item in weather]}
 
     def _search_hotels_node(self, state: TripPlannerState) -> TripPlannerState:
         request = state["request"]
-        print("🏨 节点3/4: 搜索酒店...")
+        print("🏨 节点3/5: 搜索酒店...")
         hotel_keywords = f"{request.accommodation} 酒店".strip()
         hotels = self.amap_service.search_poi(keywords=hotel_keywords, city=request.city, citylimit=True)
         return {"hotel_data": [hotel.model_dump() for hotel in hotels]}
 
+    def _retrieve_private_knowledge_node(self, state: TripPlannerState) -> TripPlannerState:
+        request = state["request"]
+        if not request.use_private_kb:
+            print("📚 节点4/5: 已关闭私域知识库检索")
+            return {"rag_context": []}
+        print("📚 节点4/5: 检索私域知识库...")
+        try:
+            rag_context = self.kb_service.search_for_trip(request=request, top_k=self.settings.kb_top_k)
+            return {"rag_context": rag_context}
+        except Exception as e:
+            print(f"⚠️ 私域知识检索失败,将继续无RAG模式: {str(e)}")
+            return {"rag_context": []}
+
     def _generate_plan_node(self, state: TripPlannerState) -> TripPlannerState:
         request = state["request"]
-        print("📋 节点4/4: 生成行程计划...")
+        print("📋 节点5/5: 生成行程计划...")
         planner_query = self._build_planner_query(
             request=request,
             attractions=state.get("attraction_data", []),
             weather=state.get("weather_data", []),
             hotels=state.get("hotel_data", []),
+            rag_context=state.get("rag_context", []),
         )
         planner_response = self._run_planner_with_retry(planner_query)
         return {
@@ -231,6 +251,7 @@ class MultiAgentTripPlanner:
         attractions: List[Dict[str, Any]],
         weather: List[Dict[str, Any]],
         hotels: List[Dict[str, Any]],
+        rag_context: List[Dict[str, Any]],
     ) -> str:
         query = f"""请根据以下信息生成{request.city}的{request.travel_days}天旅行计划:
 
@@ -251,12 +272,16 @@ class MultiAgentTripPlanner:
 酒店候选(JSON):
 {json.dumps(hotels[:20], ensure_ascii=False, indent=2)}
 
+私域知识片段(高优先级参考,如冲突以该部分为准):
+{self.kb_service.format_for_prompt(rag_context)}
+
 约束:
 1. 每天安排2-3个景点。
 2. 每天必须包含早中晚三餐。
 3. 酒店从候选中优先选择。
 4. 必须返回可被JSON解析的完整对象。
 5. 如果候选不足,可补充合理建议,但不要伪造明显不合理坐标。
+6. 当使用私域知识时,优先使用其中明确给出的规则与事实。
 """
         if request.free_text_input:
             query += f"\n额外要求: {request.free_text_input}\n"

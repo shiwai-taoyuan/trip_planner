@@ -26,3 +26,6 @@ loguru>=0.7.0
 python-dateutil>=2.8.2
 huggingface_hub>=0.25.0
 requests>=2.31.0
+
+# 本地知识库RAG(可选,未安装时自动回退关键词检索)
+sentence-transformers>=3.2.0

@@ -46,6 +46,17 @@ class Settings(BaseSettings):
     llm_max_retries: int = 2
     llm_retry_delay_seconds: float = 1.0
 
+    # 本地知识库(RAG)配置
+    kb_enabled: bool = True
+    kb_path: str = "knowledge_base"
+    kb_index_path: str = ".kb_index"
+    kb_chunk_size: int = 500
+    kb_chunk_overlap: int = 80
+    kb_top_k: int = 6
+    kb_use_embeddings: bool = True
+    kb_embedding_model: str = "/Users/wei/Documents/code/checkpoints/bge-small-zh-v1d5"
+    kb_reindex_on_startup: bool = True
+
     # 日志配置
     log_level: str = "INFO"
 

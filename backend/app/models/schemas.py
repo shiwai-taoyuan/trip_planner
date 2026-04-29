@@ -17,6 +17,8 @@ class TripRequest(BaseModel):
     accommodation: str = Field(..., description="住宿偏好", example="经济型酒店")
     preferences: List[str] = Field(default=[], description="旅行偏好标签", example=["历史文化", "美食"])
     free_text_input: Optional[str] = Field(default="", description="额外要求", example="希望多安排一些博物馆")
+    use_private_kb: bool = Field(default=True, description="是否启用本地私域知识库增强")
+    kb_scope: List[str] = Field(default=[], description="知识库检索范围(按一级目录名过滤)", example=["policies", "city_guides"])
     
     class Config:
         json_schema_extra = {
@@ -28,7 +30,9 @@ class TripRequest(BaseModel):
                 "transportation": "公共交通",
                 "accommodation": "经济型酒店",
                 "preferences": ["历史文化", "美食"],
-                "free_text_input": "希望多安排一些博物馆"
+                "free_text_input": "希望多安排一些博物馆",
+                "use_private_kb": True,
+                "kb_scope": ["city_guides"]
             }
         }
 

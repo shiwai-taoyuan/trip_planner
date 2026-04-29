@@ -1,0 +1,35 @@
+{
+  "city": "上海",
+  "updated_at": "2026-04-19",
+  "partners": [
+    {
+      "hotel_name": "上海静安和颐精选酒店",
+      "district": "静安区",
+      "price_range": "720-980",
+      "business_discount": "协议价92折",
+      "metro_access": "2号线步行8分钟",
+      "notes": "适合南京西路、静安寺路线"
+    },
+    {
+      "hotel_name": "上海徐汇滨江商旅酒店",
+      "district": "徐汇区",
+      "price_range": "680-920",
+      "business_discount": "协议价9折",
+      "metro_access": "11号线步行10分钟",
+      "notes": "适合citywalk与滨江慢游"
+    },
+    {
+      "hotel_name": "上海陆家嘴轻奢酒店",
+      "district": "浦东新区",
+      "price_range": "880-1180",
+      "business_discount": "协议价95折",
+      "metro_access": "14号线步行6分钟",
+      "notes": "适合夜景与商务混合行程"
+    }
+  ],
+  "rules": [
+    "预算敏感场景优先静安区与徐汇区合作酒店",
+    "若核心景点集中在浦西，不建议安排浦东住宿",
+    "连续2晚以上入住优先选择可延迟退房酒店"
+  ]
+}

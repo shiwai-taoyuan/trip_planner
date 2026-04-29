@@ -1,0 +1,35 @@
+{
+  "city": "北京",
+  "updated_at": "2026-04-18",
+  "partners": [
+    {
+      "hotel_name": "北京北辰精选酒店",
+      "district": "朝阳区",
+      "price_range": "620-780",
+      "family_friendly": true,
+      "business_discount": "协议价95折",
+      "notes": "靠近奥森，亲子房数量稳定"
+    },
+    {
+      "hotel_name": "北京中关村雅致酒店",
+      "district": "海淀区",
+      "price_range": "560-720",
+      "family_friendly": true,
+      "business_discount": "协议价9折",
+      "notes": "适合科技馆、博物馆路线"
+    },
+    {
+      "hotel_name": "北京崇文门商旅酒店",
+      "district": "东城区",
+      "price_range": "480-640",
+      "family_friendly": false,
+      "business_discount": "协议价92折",
+      "notes": "交通便利，晚间餐饮选择多"
+    }
+  ],
+  "hard_rules": [
+    "优先选择family_friendly=true的酒店用于亲子行程",
+    "酒店价格若超过公司标准，必须在行程建议中明确超标原因",
+    "若景点集中在海淀，优先海淀区酒店以减少通勤"
+  ]
+}
