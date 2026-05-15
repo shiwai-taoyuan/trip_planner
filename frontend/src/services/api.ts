@@ -1,5 +1,5 @@
 import axios from 'axios'
-import type { TripFormData, TripPlanResponse } from '@/types'
+import type { TripFormData, TripPlanResponse, AssistantQueryResponse } from '@/types'
 
 const API_BASE_URL = import.meta.env.VITE_API_BASE_URL || 'http://localhost:8000'
 
@@ -63,6 +63,27 @@ export async function healthCheck(): Promise<any> {
   } catch (error: any) {
     console.error('健康检查失败:', error)
     throw new Error(error.message || '健康检查失败')
+  }
+}
+
+/**
+ * 执行自然语言开放任务
+ */
+export async function runOpenTask(query: string, city = ''): Promise<AssistantQueryResponse> {
+  try {
+    const response = await apiClient.post<AssistantQueryResponse>('/api/assistant/query', {
+      query,
+      city
+    })
+    return response.data
+  } catch (error: any) {
+    console.error('开放任务执行失败:', error)
+    const detail = error.response?.data?.detail
+    const detailMessage =
+      typeof detail === 'string'
+        ? detail
+        : detail?.message || error.response?.data?.message
+    throw new Error(detailMessage || error.message || '开放任务执行失败')
   }
 }
 

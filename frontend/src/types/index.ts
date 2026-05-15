@@ -93,3 +93,26 @@ export interface TripPlanResponse {
   data?: TripPlan
 }
 
+export interface AssistantTaskItem {
+  [key: string]: any
+}
+
+export interface AssistantTask {
+  type: 'weather' | 'hotel' | 'web_search' | string
+  title: string
+  summary: string
+  items: AssistantTaskItem[]
+}
+
+export interface AssistantQueryResponse {
+  success: boolean
+  message: string
+  data: {
+    query: string
+    city: string
+    tasks: AssistantTask[]
+    supported_tasks?: string[]
+    tips?: string[]
+  }
+}
+

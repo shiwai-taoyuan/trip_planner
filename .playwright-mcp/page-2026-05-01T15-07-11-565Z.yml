@@ -1,0 +1,10 @@
+- main [ref=e2]:
+  - heading "Playwright MCP Stable Test" [level=1] [ref=e3]
+  - text: Name
+  - textbox "Name Input" [active] [ref=e4]: Alice
+  - text: City
+  - combobox "City Select" [ref=e5]:
+    - option "Beijing"
+    - option "Shanghai" [selected]
+  - button "Submit" [ref=e6]
+  - generic "Result"

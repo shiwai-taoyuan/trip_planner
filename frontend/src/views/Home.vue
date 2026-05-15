@@ -200,6 +200,84 @@
         </a-form-item>
       </a-form>
     </a-card>
+
+    <a-card class="assistant-card" :bordered="false">
+      <template #title>
+        <div class="assistant-title">🤖 自然语言开放任务助手</div>
+      </template>
+      <p class="assistant-desc">可直接输入开放问题，当前支持天气查询、酒店查询、网络搜索。</p>
+
+      <a-space direction="vertical" style="width: 100%" :size="12">
+        <a-textarea
+          v-model:value="openTaskQuery"
+          :rows="3"
+          placeholder="例如：帮我查一下上海这周天气；推荐成都经济型酒店"
+        />
+        <a-space wrap>
+          <a-tag color="blue" class="assistant-tag" @click="usePrompt('查一下北京未来几天的天气')">
+            查天气
+          </a-tag>
+          <a-tag color="purple" class="assistant-tag" @click="usePrompt('推荐杭州舒适型酒店')">
+            查酒店
+          </a-tag>
+          <a-tag color="cyan" class="assistant-tag" @click="usePrompt('帮我看下深圳天气并推荐酒店')">
+            天气+酒店
+          </a-tag>
+          <a-tag color="geekblue" class="assistant-tag" @click="usePrompt('搜索一下西安最近旅游新闻')">
+            网络搜索
+          </a-tag>
+        </a-space>
+        <a-button type="primary" :loading="openTaskLoading" @click="handleOpenTask">
+          执行任务
+        </a-button>
+      </a-space>
+
+      <div v-if="openTaskResult" class="assistant-result">
+        <a-alert :type="openTaskResult.success ? 'success' : 'warning'" :message="openTaskResult.message" show-icon />
+        <div class="assistant-city">城市：{{ openTaskResult.data.city }}</div>
+
+        <a-collapse v-if="openTaskResult.data.tasks && openTaskResult.data.tasks.length > 0" style="margin-top: 12px">
+          <a-collapse-panel
+            v-for="(task, taskIndex) in openTaskResult.data.tasks"
+            :key="`${task.type}-${taskIndex}`"
+            :header="`${task.title}｜${task.summary}`"
+          >
+            <a-list size="small" :data-source="task.items">
+              <template #renderItem="{ item }">
+                <a-list-item>
+                  <template v-if="task.type === 'weather'">
+                    {{ item.date }}：{{ item.day_weather }} {{ item.day_temp }}°C / {{ item.night_weather }} {{ item.night_temp }}°C
+                  </template>
+                  <template v-else-if="task.type === 'hotel'">
+                    {{ item.name }}｜{{ item.address || '地址未知' }}
+                  </template>
+                  <template v-else-if="task.type === 'web_search'">
+                    <div>
+                      <div>{{ item.title || '无标题' }}</div>
+                      <div style="color: #666; font-size: 12px; margin: 4px 0;">
+                        {{ item.snippet || '无摘要' }}
+                      </div>
+                      <a :href="item.url" target="_blank" rel="noopener noreferrer">{{ item.url }}</a>
+                    </div>
+                  </template>
+                  <template v-else>
+                    {{ JSON.stringify(item) }}
+                  </template>
+                </a-list-item>
+              </template>
+            </a-list>
+          </a-collapse-panel>
+        </a-collapse>
+
+        <a-alert
+          v-else-if="openTaskResult.data.tips && openTaskResult.data.tips.length > 0"
+          style="margin-top: 12px"
+          type="info"
+          show-icon
+          :message="openTaskResult.data.tips.join('；')"
+        />
+      </div>
+    </a-card>
   </div>
 </template>
 
@@ -207,14 +285,17 @@
 import { ref, reactive, watch } from 'vue'
 import { useRouter } from 'vue-router'
 import { message } from 'ant-design-vue'
-import { generateTripPlan } from '@/services/api'
-import type { TripFormData } from '@/types'
+import { generateTripPlan, runOpenTask } from '@/services/api'
+import type { AssistantQueryResponse, TripFormData } from '@/types'
 import type { Dayjs } from 'dayjs'
 
 const router = useRouter()
 const loading = ref(false)
 const loadingProgress = ref(0)
 const loadingStatus = ref('')
+const openTaskQuery = ref('')
+const openTaskLoading = ref(false)
+const openTaskResult = ref<AssistantQueryResponse | null>(null)
 
 const formData = reactive<TripFormData & { start_date: Dayjs | null; end_date: Dayjs | null }>({
   city: '',
@@ -315,6 +396,31 @@ const handleSubmit = async () => {
       loadingProgress.value = 0
       loadingStatus.value = ''
     }, 1000)
+  }
+}
+
+const usePrompt = (prompt: string) => {
+  openTaskQuery.value = prompt
+}
+
+const handleOpenTask = async () => {
+  const query = openTaskQuery.value.trim()
+  if (!query) {
+    message.warning('请输入任务描述')
+    return
+  }
+
+  try {
+    openTaskLoading.value = true
+    const response = await runOpenTask(query, formData.city || '')
+    openTaskResult.value = response
+    if (!response.success) {
+      message.warning(response.message)
+    }
+  } catch (error: any) {
+    message.error(error.message || '开放任务执行失败')
+  } finally {
+    openTaskLoading.value = false
   }
 }
 </script>
@@ -434,6 +540,40 @@ const handleSubmit = async () => {
   z-index: 1;
   backdrop-filter: blur(10px);
   background: rgba(255, 255, 255, 0.98) !important;
+}
+
+.assistant-card {
+  max-width: 1400px;
+  margin: 20px auto 0;
+  border-radius: 20px;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.25);
+  position: relative;
+  z-index: 1;
+  background: rgba(255, 255, 255, 0.98) !important;
+}
+
+.assistant-title {
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.assistant-desc {
+  margin-bottom: 12px;
+  color: #666;
+}
+
+.assistant-tag {
+  cursor: pointer;
+}
+
+.assistant-result {
+  margin-top: 16px;
+}
+
+.assistant-city {
+  margin-top: 8px;
+  color: #555;
+  font-size: 14px;
 }
 
 /* 表单分区 */
